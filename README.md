@@ -59,3 +59,7 @@ app/src/main/java/com/example/personelnotekotlin/
 ├── screen/           Screens and view models
 └── ui/theme/         Theme
 ```
+
+## License
+
+The source code is available under the [MIT License](LICENSE).
