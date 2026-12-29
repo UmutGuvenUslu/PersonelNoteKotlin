@@ -47,8 +47,14 @@ You need Android Studio and JDK 17 or 21.
    git clone https://github.com/UmutGuvenUslu/PersonelNoteKotlin.git
    ```
 
-3. In `app/src/main/java/com/example/personelnotekotlin/data/RetrofitClient.kt`, replace `baseUrl` with your own server address. The one in the repository is a temporary ngrok address.
-4. Open the project in Android Studio and run it.
+3. Open the project in Android Studio and run it on an emulator. By default the app connects to `http://10.0.2.2:1880/`, which is Node-RED running on the same computer.
+4. To use a physical device or another server, add its address to `local.properties` in the project root and rebuild:
+
+   ```properties
+   api.baseUrl=https://your-server.example.com/
+   ```
+
+   This file is not committed to Git.
 
 ## Project structure
 
