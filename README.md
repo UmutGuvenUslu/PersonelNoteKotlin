@@ -1,25 +1,28 @@
-# 📱 PersonelNoteKotlin
+# PersonelNoteKotlin
 
-Notları önce cihazda saklayan, ardından sunucuyla eşitleyen Android not uygulaması. Kotlin ve Jetpack Compose ile yazılmıştır; backend'i [PersonelNotes](https://github.com/UmutGuvenUslu/PersonelNotes) projesidir.
+An Android notes app that saves everything on the device first and syncs with a server afterwards. Built with Kotlin and Jetpack Compose; its backend is [PersonelNotes](https://github.com/UmutGuvenUslu/PersonelNotes).
 
-![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)
-![Android](https://img.shields.io/badge/Android-7.0+-3DDC84?logo=android&logoColor=white)
+<p>
+  <img src="images/notes.png" width="260" alt="Note list with category filter and priorities" />
+  <img src="images/new-note.png" width="260" alt="Form for adding a new note" />
+</p>
 
-## Özellikler
+<sub>Screenshots use sample data. The interface is in Turkish.</sub>
 
-- Not ekleme, düzenleme, silme; öncelik ve kategori atama
-- Kategoriye göre filtreleme ve sayfalama
-- İnternet yokken çalışma: değişiklikler yerelde tutulur, bağlantı gelince gönderilir
-- Token ile oturum; yönetici tüm notları görür ve başka kullanıcılara not atayabilir
+## Features
 
-İlk giriş için sunucu bağlantısı gerekir.
+- Add, edit and delete notes with a priority and category
+- Filter by category and page through the list
+- Keep working offline: changes stay on the device and are sent once there is a connection
+- Token-based sign-in; admins see all notes and can assign them to other users
 
-## Eşitleme nasıl çalışır?
+The first sign-in needs a connection to the server.
+
+## How syncing works
 
 ```mermaid
 flowchart LR
-    UI[Compose ekranları] --> VM[ViewModel]
+    UI[Compose screens] --> VM[ViewModel]
     VM --> Repo[Repository]
     Repo --> Room[(Room)]
     Room -- Flow --> UI
@@ -27,32 +30,32 @@ flowchart LR
     WM[WorkManager] --> Repo
 ```
 
-Her değişiklik Room'a `senkronMu = false` olarak yazılır ve hemen gönderilmeye çalışılır. Uygulama açıkken dakikada bir, arka planda WorkManager ile 15 dakikada bir eşitleme yapılır. Sunucuda bulunan bir not silinirken önce işaretlenir, sunucu onayladıktan sonra cihazdan kaldırılır.
+Every change is written to Room as unsynced and the app tries to send it right away. While the app is open it syncs once a minute; in the background WorkManager does it every 15 minutes. A note that exists on the server is only marked as deleted at first, and removed from the device after the server confirms.
 
-## Kullanılan teknolojiler
+## Tech stack
 
-Jetpack Compose (Material 3), ViewModel, Coroutines/Flow, Room, Retrofit + OkHttp, WorkManager, DataStore
+Jetpack Compose (Material 3), ViewModel, Coroutines and Flow, Room, Retrofit with OkHttp, WorkManager, DataStore
 
-## Kurulum
+## Getting started
 
-Android Studio ve JDK 17 gerekir.
+You need Android Studio and JDK 17 or 21.
 
-1. [PersonelNotes](https://github.com/UmutGuvenUslu/PersonelNotes) backend'ini çalıştırın.
-2. Bu repoyu klonlayın:
+1. Run the [PersonelNotes](https://github.com/UmutGuvenUslu/PersonelNotes) backend.
+2. Clone this repository:
 
    ```bash
    git clone https://github.com/UmutGuvenUslu/PersonelNoteKotlin.git
    ```
 
-3. `app/src/main/java/com/example/personelnotekotlin/data/RetrofitClient.kt` içindeki `baseUrl` değerini kendi sunucu adresinizle değiştirin. Repodaki adres geçici bir ngrok adresidir.
-4. Projeyi Android Studio'da açıp çalıştırın.
+3. In `app/src/main/java/com/example/personelnotekotlin/data/RetrofitClient.kt`, replace `baseUrl` with your own server address. The one in the repository is a temporary ngrok address.
+4. Open the project in Android Studio and run it.
 
-## Proje yapısı
+## Project structure
 
 ```text
 app/src/main/java/com/example/personelnotekotlin/
-├── MainActivity.kt   Oturum kontrolü ve eşitlemenin başlatılması
-├── data/             Room, Retrofit, repository, oturum ve eşitleme
-├── screen/           Ekranlar ve ViewModel'lar
-└── ui/theme/         Tema
+├── MainActivity.kt   Session check and sync startup
+├── data/             Room, Retrofit, repositories, session and sync
+├── screen/           Screens and view models
+└── ui/theme/         Theme
 ```
